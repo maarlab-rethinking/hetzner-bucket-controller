@@ -17,13 +17,13 @@ exempt, by author.
 
 ```console
 make test                         # unit tests + envtest (a real kube-apiserver and etcd)
-make test-integration             # the S3 client and the reconciler against MinIO; needs Docker
+make test-integration             # the S3 client and the reconciler against RustFS; needs Docker
 make lint vulncheck helm-lint
 make generate manifests api-docs  # after touching api/ or an RBAC marker; CI fails on drift
 ```
 
 The unit tests run against a fake S3, and envtest adds a real API server; neither needs Docker. The
-integration suite runs the S3 client and the whole reconciler against a real MinIO with Object Lock,
+integration suite runs the S3 client and the whole reconciler against a real RustFS with Object Lock,
 which is where the behavior of a real S3 implementation shows: run it for anything touching how
 buckets, retention or lifecycle rules are read and written.
 

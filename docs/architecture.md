@@ -103,8 +103,9 @@ disappeared.
 - **envtest** runs a real kube-apiserver and etcd: the CEL validation of the CRD and the controller
   inside a manager.
 - **Integration** (`make test-integration`) runs the S3 client and the whole reconciler against
-  MinIO with Object Lock, so the real SDK, signing, checksums and XML go over the wire.
-- **None of them is Hetzner.** MinIO is more permissive than Hetzner in places (it implements the
-  sub-resources Hetzner lacks and accepts the checksums Hetzner has not been tested with). The first
+  RustFS with Object Lock, so the real SDK, signing, checksums and XML go over the wire.
+- **None of them is Hetzner.** RustFS may be more permissive than Hetzner in places (it implements
+  sub-resources Hetzner does not document and accepts the checksums Hetzner has not been tested
+  with). The first
   run against Hetzner is the test the suite cannot replace; see
   [Compatibility](operations.md#compatibility).

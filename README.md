@@ -120,7 +120,7 @@ How to propose a change, and how it is checked and merged: [CONTRIBUTING.md](CON
 
 ```console
 make test               # unit tests (fake S3) + envtest (kube-apiserver + etcd)
-make test-integration   # S3 client and reconciler against MinIO (Docker needed)
+make test-integration   # S3 client and reconciler against RustFS (Docker needed)
 make lint vulncheck helm-lint
 make generate manifests api-docs # after changing api/ or the +kubebuilder markers
 ```
@@ -129,8 +129,8 @@ Tools are pinned in the `Makefile` and installed into `./bin`. `make manifests` 
 (`config/crd/`, and `templates/crd.yaml` in the chart) and the ClusterRole, and `make api-docs` the
 [API reference](docs/api.md); never edit those by hand, CI fails on drift. The envtest suite also
 checks every `Bucket` under `examples/` against the CRD. The integration test uses
-`cgr.dev/chainguard/minio:latest` because MinIO no longer publishes community images; set
-`MINIO_IMAGE` to use another.
+`ghcr.io/rustfs/rustfs`, at a pinned stable release, since MinIO's community edition was
+archived; set `RUSTFS_IMAGE` to use another.
 
 CI builds with the newest patch release of the Go minor in `GO_VERSION`, not with the
 `go` directive of `go.mod`, which is only the minimum. govulncheck runs on every push and

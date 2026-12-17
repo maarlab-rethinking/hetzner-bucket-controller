@@ -54,7 +54,7 @@ an existing `Bucket` stays valid.
 | Component | Tested |
 |---|---|
 | Kubernetes | 1.37 (envtest) |
-| S3 server | MinIO with Object Lock (`cgr.dev/chainguard/minio`, integration test) |
+| S3 server | RustFS with Object Lock (`ghcr.io/rustfs/rustfs`, integration test) |
 | Hetzner Object Storage | **not yet** |
 
 The controller has not run against Hetzner yet. Everything it sends is in Hetzner's documented

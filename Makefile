@@ -94,14 +94,14 @@ vulncheck: $(GOVULNCHECK)
 
 ##@ Test
 
-# Unit tests (fake S3) + envtest (real kube-apiserver and etcd, fake S3). The MinIO
+# Unit tests (fake S3) + envtest (real kube-apiserver and etcd, fake S3). The RustFS
 # integration test is behind the "integration" build tag: see test-integration.
 .PHONY: test
 test: $(SETUP_ENVTEST)
 	KUBEBUILDER_ASSETS="$$($(SETUP_ENVTEST) use $(ENVTEST_K8S_VERSION) --bin-dir $(LOCALBIN) -p path)" \
 	  go test -race -cover ./...
 
-# Runs the S3 client and the whole reconciler against a real S3 server (MinIO, with
+# Runs the S3 client and the whole reconciler against a real S3 server (RustFS, with
 # Object Lock) started by testcontainers. Needs a Docker-compatible daemon.
 .PHONY: test-integration
 test-integration: $(SETUP_ENVTEST)

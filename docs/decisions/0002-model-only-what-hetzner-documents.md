@@ -55,5 +55,5 @@ report it as matching.
   S3-compatible services reject. The client sets `RequestChecksumCalculation` and
   `ResponseChecksumValidation` to `WhenRequired`, the setting recommended for third-party endpoints.
   Calls S3 marks as "checksum required" (`PutBucketLifecycleConfiguration`,
-  `PutObjectLockConfiguration`) still carry one. MinIO accepts them; **Hetzner has not been tested
+  `PutObjectLockConfiguration`) still carry one. RustFS, the integration test's server, accepts them; **Hetzner has not been tested
   yet**, and the first run against it must confirm it. See [Compatibility](../operations.md#compatibility).
